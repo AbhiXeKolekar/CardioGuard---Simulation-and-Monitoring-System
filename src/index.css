@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  /* LIGHT MODE THEME - Fresh & Vibrant */
+  --bg-color: #f3f4f6; 
+  --card-bg: #ffffff;
+  --grid-color: rgba(59, 130, 246, 0.05); 
+  
+  --primary: #3b82f6; 
+  --secondary: #8b5cf6; 
+  --text-main: #1f2937; 
+  --text-muted: #6b7280;
+  
+  --danger: #ef4444;  
+  --success: #10b981; 
+  --warning: #f59e0b; 
+  --info: #06b6d4;    
+  
+  --border-style: 1px solid #e5e7eb;
+}
+
+[data-theme='dark'] {
+  /* DARK MODE THEME - Deep Slate & Neon */
+  --bg-color: #0f172a; 
+  --card-bg: #1e293b;
+  --grid-color: rgba(96, 165, 250, 0.03); 
+  
+  --primary: #60a5fa; 
+  --secondary: #a78bfa; 
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  
+  --danger: #fb7185;  
+  --success: #34d399; 
+  --warning: #fbbf24; 
+  --info: #22d3ee;
+  
+  --border-style: 1px solid #334155;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+
+body, html {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Space Mono', monospace;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+  
+  background-image: 
+    linear-gradient(transparent 97%, var(--grid-color) 100%),
+    linear-gradient(90deg, transparent 97%, var(--grid-color) 100%);
+  background-size: 40px 40px;
+  background-position: center;
+}
+
+h1, h2, h3, h4, .retro-heading {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+
+.page-container {
+  flex-grow: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: var(--border-style);
+  border-radius: 8px;
+  padding: 30px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.btn {
+  background-color: transparent;
+  padding: 10px 18px;
+  border: 1px solid var(--text-muted);
+  border-radius: 6px;
+  color: var(--text-main);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: var(--text-main);
+}
+
+[data-theme='dark'] .btn:hover { background-color: rgba(255, 255, 255, 0.05); }
+
+.btn.active {
+  background-color: var(--text-main);
+  color: var(--card-bg);
+  border-color: var(--text-main);
+}
+
+.btn-primary { border-color: var(--primary); color: var(--primary); }
+.btn-primary:hover { background-color: rgba(59, 130, 246, 0.1); }
+.btn-primary.active { background-color: var(--primary); color: #fff; border-color: var(--primary); }
+
+.btn-danger { border-color: var(--danger); color: var(--danger); }
+.btn-danger:hover { background-color: rgba(239, 68, 68, 0.1); }
+.btn-danger.active { background-color: var(--danger); color: #fff; border-color: var(--danger); }
+
+.grid-layout { display: grid; gap: 30px; }
+.sim-grid { grid-template-columns: 1fr 1fr; }
+.dash-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+
+.flex-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; margin: 15px 0; }
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%; height: 6px; background: rgba(0, 0, 0, 0.05); border-radius: 10px; border: 1px solid var(--border-color);
+}
+[data-theme='dark'] input[type=range]::-webkit-slider-runnable-track { background: rgba(255, 255, 255, 0.05); }
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; height: 20px; width: 20px; background: var(--primary);
+  cursor: pointer; margin-top: -8px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.slider-labels { display: flex; justify-content: space-between; margin-top: 8px; padding: 0 5px; }
+.slider-label { font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+.slider-label.active { color: var(--primary); font-weight: 700; transform: scale(1.1); }
+
+/* RESPONSIVE ENGINE CORE */
+.engine-core {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 3px dashed var(--text-muted);
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+@keyframes core-breathe {
+  0% { transform: scale(1); box-shadow: 0 0 10px rgba(59, 130, 246, 0.1); }
+  50% { transform: scale(1.03); box-shadow: 0 0 30px rgba(59, 130, 246, 0.3); }
+  100% { transform: scale(1); box-shadow: 0 0 10px rgba(59, 130, 246, 0.1); }
+}
+
+@keyframes border-spin { 100% { transform: rotate(360deg); } }
+
+.engine-core.running {
+  color: var(--primary);
+  animation: core-breathe 3s ease-in-out infinite;
+  border-color: transparent; 
+}
+
+.engine-core.running::before {
+  content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+  border-radius: 50%; border: 3px dashed var(--primary);
+  animation: border-spin 10s linear infinite; pointer-events: none;
+}
+
+.dropdown-container { position: relative; }
+.dropdown-menu {
+  position: absolute; top: 140%; right: 0;
+  background-color: var(--card-bg); border: var(--border-style);
+  border-radius: 8px; min-width: 200px; z-index: 100;
+  opacity: 0; transform: translateY(-5px); pointer-events: none;
+  transition: all 0.2s ease; padding: 8px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+.dropdown-menu.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.dropdown-item {
+  padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+  color: var(--text-main); cursor: pointer; transition: all 0.2s;
+  font-family: 'Space Mono', monospace; font-size: 0.9rem; border-radius: 6px;
+}
+.dropdown-item:hover { background-color: rgba(0,0,0,0.05); color: var(--primary); }
+[data-theme='dark'] .dropdown-item:hover { background-color: rgba(255,255,255,0.05); }
+
+/* --- PROFESSIONAL MOBILE RESPONSIVE OPTIMIZATION --- */
+@media (max-width: 850px) {
+  /* Hide text elements on mobile to save space */
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  /* Force Navbar into a strict single line with adjusted gaps */
+  .navbar-container {
+    flex-direction: row !important;
+    padding: 12px 15px !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+  
+  .navbar-container .retro-heading {
+    font-size: 1.1rem !important; /* Shrink logo text slightly */
+    white-space: nowrap;
+  }
+
+  .nav-controls {
+    gap: 8px !important; /* Tighter grouping for icons */
+  }
+
+  /* Make buttons perfectly square on mobile since text is hidden */
+  .btn.nav-btn {
+    padding: 10px !important; 
+    aspect-ratio: 1/1;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Stack main grids */
+  .sim-grid {
+    grid-template-columns: 1fr; 
+  }
+  
+  .page-container {
+    padding: 15px;
+    gap: 20px;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+  
+  /* Responsive Dashboard Header */
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 15px !important;
+  }
+  .dashboard-header-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+  
+  h1 { font-size: 1.3rem !important; }
+  h2 { font-size: 1.1rem !important; }
+}
+
+/* Add to the very bottom of src/index.css */
+
+/* Custom Scrollbar for the Log Container */
+.log-container::-webkit-scrollbar {
+  width: 6px;
+}
+.log-container::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.02);
+  border-radius: 4px;
+}
+.log-container::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 4px;
+}
+
+/* Visibility Utilities */
+@media (min-width: 851px) {
+  .mobile-only { display: none !important; }
+}
+
+@media (max-width: 850px) {
+  .desktop-only { display: none !important; }
+  
+  /* Ensure the dropdown button is visible and formatted nicely on mobile */
+  .dropdown-menu .dropdown-item {
+    padding: 14px;
+    font-size: 1rem;
+  }
+}
